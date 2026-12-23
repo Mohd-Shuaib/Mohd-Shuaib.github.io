@@ -1,4 +1,4 @@
-# Mohd Shuaib — Portfolio
+# Mohd Shuaib — Senior Frontend Developer
 
 Personal portfolio of **Mohd Shuaib**, Senior Frontend & Shopify Developer who also works on UI/UX and graphic design.
 
