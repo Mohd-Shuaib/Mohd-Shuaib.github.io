@@ -32,6 +32,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .dark .chips span{background:#1c201d;border-color:#2b302c;color:#d9ded7}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+#ld{position:fixed;inset:0;z-index:200;background:var(--dk);color:#eef1ec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+#ld .nm{font:600 clamp(40px,8vw,96px)/1 Fraunces,serif;letter-spacing:-.03em;overflow:hidden;display:flex}
+#ld .nm span{display:inline-block}#ld .nm em{color:var(--g);font-style:italic}
+#ld .ln{width:min(320px,60vw);height:3px;background:#262b27;border-radius:3px;overflow:hidden}#ld .ln i{display:block;height:100%;width:100%;background:var(--g);transform:scaleX(0);transform-origin:0 50%}
+#cdot,#cring{position:fixed;top:0;left:0;pointer-events:none;z-index:150;border-radius:50%;transform:translate(-50%,-50%);display:none}
+#cdot{width:8px;height:8px;background:var(--g)}
+#cring{width:38px;height:38px;border:1.5px solid rgba(149,191,71,.7);display:none;align-items:center;justify-content:center;font:700 12px Manrope,sans-serif;color:#0f1110;transition:width .3s,height .3s,background .3s,border-color .3s}
+#cring.big{width:70px;height:70px;background:rgba(149,191,71,.15)}
+#cring.view{width:92px;height:92px;background:var(--g);border-color:var(--g)}#cring.view::after{content:"View"}
+@media(hover:hover) and (pointer:fine){#cdot{display:block}#cring{display:flex}}
+nav{transition:transform .45s cubic-bezier(.2,.8,.2,1)}nav.hide{transform:translateY(-120%)}
+@keyframes bob{50%{translate:0 -10px}}
+@keyframes morph{0%,100%{border-radius:42% 58% 63% 37%/41% 44% 56% 59%}33%{border-radius:68% 32% 41% 59%/56% 63% 37% 44%}66%{border-radius:37% 63% 52% 48%/63% 38% 62% 37%}}
+@keyframes spin{to{rotate:360deg}}
+</style>
 </head>
 <body>
 
@@ -48,7 +64,7 @@ nav .btn{min-height:44px;padding:0 20px;font-size:15px}
 nav.ondark .btn.p{background:var(--g);border-color:var(--g);color:#0f1110}
 @media(max-width:960px){nav .links{display:none}}
 </style>
-<div id="bar"></div>
+<div id="ld" aria-hidden="true"><div class="nm"><span>Mohd</span>&nbsp;<span><em>Shuaib</em></span></div><div class="ln"><i></i></div></div><div id="cdot"></div><div id="cring"></div><div id="bar"></div>
 <nav id="nav"><div class="in"><b>Shuaib<i>.</i></b>
 <div class="links" id="nl"><a href="#services">Services</a><a href="#work">Work</a><a href="#uiux">UI/UX</a><a href="#graphic">Graphics</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
 <a class="btn p" href="#contact">Let's talk ↗</a></div></nav>
@@ -67,6 +83,12 @@ nav.ondark .btn.p{background:var(--g);border-color:var(--g);color:#0f1110}
 .disc span svg{width:18px;height:18px}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
 .pf{position:relative}
+.blob{position:absolute;inset:6% -8% -6% 8%;background:radial-gradient(circle at 30% 30%,#c8ef7d,#95bf47 45%,#4d7a22);opacity:.35;filter:blur(2px);animation:morph 12s ease-in-out infinite;z-index:-1}
+.fa{animation:bob 4s ease-in-out infinite}.fb{animation:bob 5s ease-in-out .8s infinite}.fc{animation:bob 4.5s ease-in-out 1.6s infinite}
+.badge{position:absolute;right:-26px;bottom:-26px;width:118px;height:118px;border-radius:50%;background:var(--ink);display:grid;place-items:center;z-index:2}
+.badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 14s linear infinite}
+.badge b{width:40px;height:40px;border-radius:50%;background:var(--g);display:grid;place-items:center;font-size:18px;color:#0f1110}
+@media(max-width:900px){.badge{right:4px;width:96px;height:96px}}
 .pf .ph{aspect-ratio:4/5;border-radius:30px;overflow:hidden;background:var(--soft)}
 .pf .ph img{width:100%;height:118%;object-fit:cover;object-position:66% 30%}
 .fl{position:absolute;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 18px 40px rgba(17,19,18,.12);font-weight:700;font-size:14px;display:flex;gap:10px;align-items:center;white-space:nowrap}
@@ -88,10 +110,10 @@ nav.ondark .btn.p{background:var(--g);border-color:var(--g);color:#0f1110}
     <div class="cta h-in"><a class="btn p" href="#work">See my work ↓</a><a class="btn" href="#contact">Contact me</a></div>
   </div>
   <div class="pf">
-    <div class="ph" id="ph"><img id="phi" src="img/me.webp" alt="Mohd Shuaib"></div>
+    <div class="blob"></div><div class="ph" id="ph"><img id="phi" src="img/me.webp" alt="Mohd Shuaib"></div>
     <div class="fl fa"><span class="ic">{%</span><span>Liquid &amp; OS 2.0<small>Shopify themes</small></span></div>
     <div class="fl fb"><span class="ic">UI</span><span>Mobile-first UI<small>Designed in Figma</small></span></div>
-    <div class="fl fc"><span class="ic">Aa</span><span>Brand identities<small>Logos &amp; social</small></span></div>
+    <div class="badge" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="cp" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><text font-family="Manrope" font-weight="800" font-size="10" fill="#fff" letter-spacing="2.6"><textPath href="#cp">OPEN TO WORK • DUBAI • INDIA • </textPath></text></svg><b>↓</b></div><div class="fl fc"><span class="ic">Aa</span><span>Brand identities<small>Logos &amp; social</small></span></div>
   </div>
 </div></header>
 
@@ -142,10 +164,28 @@ nav.ondark .btn.p{background:var(--g);border-color:var(--g);color:#0f1110}
 .card .chips{margin-top:auto}
 .card .lk{display:flex;gap:18px;flex-wrap:wrap;font-weight:700}.card .lk a{text-decoration:none;border-bottom:2px solid var(--g);padding-bottom:2px;color:#fff}
 .card .im{position:relative;overflow:hidden;background:#1d211e}
-.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
-.card:hover .im img{transform:scale(1.04)}
+.card .im img{width:100%;height:115%;object-fit:cover}
+body.curs .card .im,body.curs #mason button{cursor:none}
 @media(max-width:860px){.card{grid-template-columns:minmax(0,1fr);position:relative;top:0;min-height:0}.card .im{aspect-ratio:16/10;order:-1}}
 </style>
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:64px}
+.st{border-top:2px solid var(--ink);padding-top:18px}
+.st b{display:block;font:600 clamp(48px,6vw,84px)/1 Fraunces,serif;letter-spacing:-.03em}.st b i{font-style:normal;color:var(--gd)}
+.st span{color:var(--mute);font-weight:600}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bigmq{overflow:hidden;padding:clamp(30px,5vw,60px) 0;background:var(--bg)}
+.bigmq .row{display:flex;gap:.4em;white-space:nowrap;font:600 clamp(56px,10vw,150px)/1.05 Fraunces,serif;letter-spacing:-.04em;width:max-content}
+.bigmq .row span:nth-child(even){color:transparent;-webkit-text-stroke:2px var(--ink)}
+.bigmq .row i{font-style:normal;color:var(--g)}
+</style>
+<div class="wrap"><div class="stats" id="stats">
+<div class="st"><b><span class="cnt" data-n="4">4</span></b><span>Live websites &amp; Shopify stores</span></div>
+<div class="st"><b><span class="cnt" data-n="5">5</span></b><span>Brand identities designed</span></div>
+<div class="st"><b><span class="cnt" data-n="50">50</span><i>+</i></b><span>Flyers &amp; social creatives</span></div>
+<div class="st"><b><span class="cnt" data-n="4">4</span></b><span>Disciplines: Shopify, React, UI/UX, graphics</span></div>
+</div></div>
+<div class="bigmq" aria-hidden="true"><div class="row" id="bm1"></div><div class="row" id="bm2"></div></div>
 <section id="work" class="dark"><div class="wrap">
   <div class="head"><div><p class="eyebrow">Selected work</p><h2 class="sp">Projects across <em>dev</em> &amp; <em>design</em></h2></div><p class="lead">Live Shopify stores I've built, a mobile shopping UI, brand identities and social creatives.</p></div>
   <div class="stack" id="stack"></div>
@@ -368,7 +408,7 @@ const lb=$('#lb'),lbi=$('#lbi');let li=0;
 const showLb=i=>{li=(i+GAL.length)%GAL.length;lbi.src='gallery/'+GAL[li][0];lbi.alt='Design '+(li+1);$('#lbc').textContent=(li+1)+' / '+GAL.length;lb.classList.add('on')};
 const bindG=()=>$$('#mason button').forEach(b=>b.onclick=()=>showLb(+b.dataset.i));
 renderG();
-$('#moreb').addEventListener('click',()=>{shown=GAL.length;renderG();if(window.gsap)gsap.set('#mason button',{opacity:1,y:0});if(window.ScrollTrigger)ScrollTrigger.refresh()});
+$('#moreb').addEventListener('click',()=>{shown=GAL.length;renderG();if(window.gsap)gsap.set('#mason button',{opacity:1,y:0,clipPath:'none'});if(window.ScrollTrigger)ScrollTrigger.refresh()});
 $('#lbx').addEventListener('click',()=>lb.classList.remove('on'));$('#lbp').addEventListener('click',()=>showLb(li-1));$('#lbn').addEventListener('click',()=>showLb(li+1));
 lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on')});
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')showLb(li+1);if(e.key==='ArrowLeft')showLb(li-1)});
@@ -391,12 +431,17 @@ const darks=$$('.dark');
 const navDark=()=>{const y=40;nav.classList.toggle('ondark',darks.some(d=>{const r=d.getBoundingClientRect();return r.top<=y&&r.bottom>=y}))};
 addEventListener('scroll',navDark,{passive:true});navDark();
 
+const bmw=['Shopify','React','UI/UX','Branding','Hydrogen','Liquid','Graphics'];
+const bmRow=a=>[...a,...a].map(w=>`<span>${w}</span><i>✦</i>`).join('');
+$('#bm1').innerHTML=bmRow(bmw);$('#bm2').innerHTML=bmRow([...bmw].reverse());
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ld=$('#ld');
+if(!window.gsap||reduce)ld.remove();
 if(window.gsap&&window.ScrollTrigger&&!reduce){
   gsap.registerPlugin(ScrollTrigger);
   gsap.to('#bar',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
   /* hero */
-  gsap.timeline({defaults:{ease:'power4.out'}})
+  gsap.timeline({defaults:{ease:'power4.out'},delay:2.1})
     .from('#ht .ln>span',{yPercent:110,duration:1.1,stagger:.12})
     .from('.h-in',{y:28,opacity:0,duration:.8,stagger:.08},'-=.8')
     .fromTo('#ph',{clipPath:'inset(100% 0 0 0 round 30px)'},{clipPath:'inset(0% 0 0 0 round 30px)',duration:1.2,ease:'power3.inOut'},0.1)
@@ -427,9 +472,53 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
 
   gsap.from('.cc',{y:60,opacity:0,duration:.8,stagger:.12,scrollTrigger:{trigger:'#cgrid',start:'top 82%'}});
   gsap.from('.lg',{y:40,opacity:0,scale:.95,duration:.7,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'#lgrid',start:'top 85%'}});
-  gsap.set('#mason button',{y:50,opacity:0});ScrollTrigger.batch('#mason button',{start:'top 95%',onEnter:b=>gsap.to(b,{y:0,opacity:1,duration:.7,stagger:.06,ease:'power3.out'})});
+  gsap.set('#mason button',{y:60,opacity:0,clipPath:'inset(100% 0 0 0 round 16px)'});ScrollTrigger.batch('#mason button',{start:'top 95%',onEnter:b=>gsap.to(b,{y:0,opacity:1,clipPath:'inset(0% 0 0 0 round 16px)',duration:.9,stagger:.08,ease:'power3.out'})});
   gsap.from('.sgc',{x:40,opacity:0,duration:.8,stagger:.12,scrollTrigger:{trigger:'#sg',start:'top 82%'}});
   gsap.from('.cinfo a, #cf',{y:40,opacity:0,duration:.8,stagger:.1,scrollTrigger:{trigger:'#contact',start:'top 70%'}});
+  /* loader */
+  const tl0=gsap.timeline();
+  tl0.from('#ld .nm span',{yPercent:110,duration:.8,stagger:.1,ease:'power4.out'})
+     .to('#ld .ln i',{scaleX:1,duration:.9,ease:'power2.inOut'},'-=.3')
+     .to('#ld',{yPercent:-100,duration:.9,ease:'power4.inOut'})
+     .add(()=>ld.remove());
+  /* cursor */
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(fine){
+    document.body.classList.add('curs');
+    const cd=$('#cdot'),cr=$('#cring');
+    const dx=gsap.quickTo(cd,'left',{duration:.1}),dy=gsap.quickTo(cd,'top',{duration:.1});
+    const rx=gsap.quickTo(cr,'left',{duration:.45,ease:'power3'}),ry=gsap.quickTo(cr,'top',{duration:.45,ease:'power3'});
+    addEventListener('pointermove',e=>{dx(e.clientX);dy(e.clientY);rx(e.clientX);ry(e.clientY)});
+    $$('a,button,.sv,.lg,.chips span').forEach(el=>{el.addEventListener('pointerenter',()=>cr.classList.add('big'));el.addEventListener('pointerleave',()=>cr.classList.remove('big'))});
+    $$('.card .im,#mason').forEach(el=>{el.addEventListener('pointerenter',()=>cr.classList.add('view'));el.addEventListener('pointerleave',()=>cr.classList.remove('view'))});
+    /* magnetic buttons */
+    $$('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.4})});b.addEventListener('pointerleave',()=>gsap.to(b,{x:0,y:0,duration:.7,ease:'elastic.out(1,.4)'}))});
+    /* 3D tilt on service cards */
+    $$('.sv').forEach(c=>{c.style.transformPerspective='900px';c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;gsap.to(c,{rotateY:px*10,rotateX:-py*10,duration:.4,transformPerspective:900})});c.addEventListener('pointerleave',()=>gsap.to(c,{rotateY:0,rotateX:0,duration:.6}))});
+    /* photo follows mouse slightly */
+    const pf=$('.pf');addEventListener('pointermove',e=>gsap.to(pf,{x:(e.clientX/innerWidth-.5)*16,y:(e.clientY/innerHeight-.5)*16,duration:1}));
+  }
+  /* nav hides on scroll down */
+  let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('hide',y>ly&&y>300);ly=y},{passive:true});
+  /* stats count up */
+  $$('.cnt').forEach(el=>{const o={v:0},n=+el.dataset.n;el.textContent='0';gsap.to(o,{v:n,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:'#stats',start:'top 85%'},onUpdate:()=>el.textContent=Math.round(o.v)})});
+  gsap.from('.st',{y:50,opacity:0,duration:.8,stagger:.12,scrollTrigger:{trigger:'#stats',start:'top 85%'}});
+  /* big marquee driven by scroll */
+  gsap.fromTo('#bm1',{xPercent:0},{xPercent:-30,ease:'none',scrollTrigger:{trigger:'.bigmq',start:'top bottom',end:'bottom top',scrub:1}});
+  gsap.fromTo('#bm2',{xPercent:-30},{xPercent:0,ease:'none',scrollTrigger:{trigger:'.bigmq',start:'top bottom',end:'bottom top',scrub:1}});
+  /* work: image reveal + parallax */
+  $$('.card').forEach(c=>{const im=c.querySelector('.im'),img=c.querySelector('.im img');
+    gsap.fromTo(im,{clipPath:'inset(12% 12% 12% 12% round 20px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:c,start:'top 95%',end:'top 45%',scrub:true}});
+    gsap.fromTo(img,{yPercent:-8},{yPercent:0,ease:'none',scrollTrigger:{trigger:c,start:'top bottom',end:'bottom top',scrub:true}});
+    gsap.from(c.querySelectorAll('.tx>*'),{y:30,opacity:0,duration:.7,stagger:.07,scrollTrigger:{trigger:c,start:'top 75%'}});});
+  /* services icons spin in */
+  gsap.from('.sv .ic',{rotate:-180,scale:0,duration:.9,ease:'back.out(1.7)',stagger:.1,scrollTrigger:{trigger:'.svc',start:'top 80%'}});
+  /* dark sections round in */
+  $$('section.dark').forEach(d=>gsap.fromTo(d,{clipPath:'inset(0 3% 0 3% round 48px)'},{clipPath:'inset(0 0% 0 0% round 0px)',ease:'none',scrollTrigger:{trigger:d,start:'top bottom',end:'top 30%',scrub:true}}));
+  /* chips pop */
+  $$('.sgc').forEach(g=>gsap.from(g.querySelectorAll('.chips span'),{scale:.4,opacity:0,duration:.5,ease:'back.out(2)',stagger:.04,scrollTrigger:{trigger:g,start:'top 85%'}}));
+  /* lyfcare screens tilt as they pass */
+  gsap.from('#uiux .facts div',{y:30,opacity:0,stagger:.08,duration:.6,scrollTrigger:{trigger:'#uiux',start:'top 70%'}});
   addEventListener('load',()=>ScrollTrigger.refresh());
 }
 }
