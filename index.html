@@ -10,7 +10,7 @@
 <style>
 :root{color-scheme:light;--bg:#ffffff;--soft:#f4f5f1;--ink:#111312;--mute:#5d6560;--line:#e3e6e0;--dk:#0f1110;--dk2:#171a18;--g:#95bf47;--gd:#4d7a22;--gl:#eef5e2}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:90px}
+html{scroll-padding-top:90px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.04;letter-spacing:-.02em;margin:0}
 h2{font-size:clamp(36px,5vw,64px)}h2 em,h1 em{font-style:italic;font-weight:500;color:var(--gd)}
@@ -473,7 +473,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   gsap.from('.cc',{y:60,opacity:0,duration:.8,stagger:.12,scrollTrigger:{trigger:'#cgrid',start:'top 82%'}});
   gsap.from('.lg',{y:40,opacity:0,scale:.95,duration:.7,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'#lgrid',start:'top 85%'}});
   gsap.set('#mason button',{y:60,opacity:0,clipPath:'inset(100% 0 0 0 round 16px)'});ScrollTrigger.batch('#mason button',{start:'top 95%',onEnter:b=>gsap.to(b,{y:0,opacity:1,clipPath:'inset(0% 0 0 0 round 16px)',duration:.9,stagger:.08,ease:'power3.out'})});
-  gsap.from('.sgc',{x:40,opacity:0,duration:.8,stagger:.12,scrollTrigger:{trigger:'#sg',start:'top 82%'}});
+  gsap.from('.sgc',{y:40,opacity:0,duration:.8,stagger:.12,scrollTrigger:{trigger:'#sg',start:'top 82%'}});
   gsap.from('.cinfo a, #cf',{y:40,opacity:0,duration:.8,stagger:.1,scrollTrigger:{trigger:'#contact',start:'top 70%'}});
   /* loader */
   const tl0=gsap.timeline();
