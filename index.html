@@ -74,7 +74,7 @@ nav.ondark .btn.p{background:var(--g);border-color:var(--g);color:#0f1110}
 <div id="ld" aria-hidden="true"><div class="nm"><span>Mohd</span>&nbsp;<span><em>Shuaib</em></span></div><div class="ln"><i></i></div></div><div id="cdot"></div><div id="cring"></div><div id="bar"></div>
 <nav id="nav"><div class="in"><b>Shuaib<i>.</i></b>
 <div class="links" id="nl"><a href="#services">Services</a><a href="#work">Work</a><a href="#uiux">UI/UX</a><a href="#graphic">Graphics</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
-<a class="btn p" href="#contact">Let's talk ↗</a></div></nav>
+<a class="btn p" href="tel:+919927502157" aria-label="Call +91 99275 02157">Let's talk ↗</a></div></nav>
 
 <style>
 .hero{padding:clamp(120px,14vw,170px) 0 clamp(60px,8vw,100px);overflow:hidden}
@@ -425,10 +425,21 @@ const skills=[['Development',['Liquid','Shopify Online Store 2.0','Section schem
 $('#sg').innerHTML=skills.map(([h,l])=>`<div class="sgc"><h3>${h}</h3><div class="chips">${l.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
 
 /* form */
-$('#cf').addEventListener('submit',e=>{e.preventDefault();const n=$('#fn').value.trim(),em=$('#fe').value.trim(),m=$('#fm').value.trim(),c=$('#fc').value.trim(),o=$('#sent');o.style.display='block';
+$('#cf').addEventListener('submit',async e=>{e.preventDefault();
+ const n=$('#fn').value.trim(),em=$('#fe').value.trim(),m=$('#fm').value.trim(),c=$('#fc').value.trim(),o=$('#sent'),btn=e.submitter||$('#cf button[type=submit]');
+ o.style.display='block';
  if(!n||!m||!/^\S+@\S+\.\S+$/.test(em)){o.textContent='Please add your name, a valid email and some details.';return}
- const href='mailto:mohdshuaib409@gmail.com?subject='+encodeURIComponent('Project inquiry from '+n)+'&body='+encodeURIComponent(`Name: ${n}\nEmail: ${em}\nNeed: ${c}\n\n${m}`);
- o.innerHTML=`Thanks, ${esc(n)}! Your message is ready — <a href="${href}">open it in your email app ↗</a>.`});
+ const mail='mailto:mohdshuaib409@gmail.com?subject='+encodeURIComponent('Project inquiry from '+n)+'&body='+encodeURIComponent(`Name: ${n}\nEmail: ${em}\nNeed: ${c}\n\n${m}`);
+ btn.disabled=true;const old=btn.textContent;btn.textContent='Sending…';o.textContent='Sending your message…';
+ try{
+  const r=await fetch('https://formsubmit.co/ajax/mohdshuaib409@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:n,email:em,need:c||'-',message:m,_subject:'Portfolio inquiry from '+n,_replyto:em,_template:'table',_captcha:'false'})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||d.success===false||d.success==='false')throw new Error(d.message||'failed');
+  o.innerHTML=`Thanks, ${esc(n)}! Your message has been sent — I'll reply to <b>${esc(em)}</b> soon.`;$('#cf').reset();
+ }catch(err){
+  o.innerHTML=`Sorry, the message couldn't be sent right now. Please <a href="${mail}">email me directly ↗</a> or <a href="https://wa.me/919927502157">message on WhatsApp ↗</a>.`;
+ }finally{btn.disabled=false;btn.textContent=old}
+});
 
 /* nav: active link + dark mode over dark sections */
 const nav=$('#nav'),navA=$$('#nl a');
